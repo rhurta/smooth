@@ -1162,7 +1162,7 @@ impl App {
             Tick::Files => {
                 let q = self.st.query(Field::Search).trim().to_string();
                 if self.st.cfg.search.files && q.chars().count() >= 2 {
-                    jobs::files(&self.link, q, self.st.cfg.search.everything, self.st.cfg.search.everything_sort.ipc());
+                    jobs::files(&self.link, q, self.st.cfg.search.file_results as usize, self.st.cfg.search.everything, self.st.cfg.search.everything_sort.ipc());
                 }
             }
             Tick::Towns => {
@@ -3060,6 +3060,7 @@ impl App {
                 self.st.drafts.remove(&Field::Find);
                 let c = &self.st.cfg;
                 for (f, t) in [(Field::Name, &c.general.name), (Field::Words, &c.pill.words), (Field::Engine, &c.search.own), (Field::Github, &c.feeds.github)] {
+                    self.st.drafts.insert(Field::SearchResults, TextBox::new(&c.search.file_results.to_string()));
                     self.st.drafts.insert(f, TextBox::new(t));
                 }
                 self.st.autostart = crate::install::autostart();
